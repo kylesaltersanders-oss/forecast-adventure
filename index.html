@@ -401,6 +401,9 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
   .af-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); align-items: center; font-size: var(--cds-font-size-caption); }
   .af-pill { display: inline-block; font-size: 0.72rem; font-weight: var(--cds-font-weight-medium); text-transform: uppercase; letter-spacing: 0.03em; border-radius: 999px; padding: 0.1rem 0.5rem; color: var(--color-fg); }
   .af-matrix .af-camp { margin-top: 0.2rem; }
+  .af-matrix td.af-none { color: var(--color-fg-muted); }
+  .af-matrix td.af-solo { color: var(--color-fg-muted); } .af-matrix td.af-solo .af-light { display: inline-flex; color: var(--color-fg); }
+  .af-matrix .af-solo-k { font-size: var(--cds-font-size-caption); }
   .af-rules { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
   .af-rule { display: grid; gap: var(--cds-gap-xs); align-content: start; min-width: 0; }
   .af-rule p { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
@@ -502,11 +505,11 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
 
   <section class="af-panel" id="lights" data-embeddable>
     <h2 class="af-h2">The break at a glance</h2>
-    <p class="af-note">For activities, a green circle is go, an amber diamond is maybe, a red square is no and an empty circle means no forecast yet. In the Arty column, All day means no daycare and he's with you, Night means he's with you from daycare pickup, and a bold bar marks every night he stays.</p>
+    <p class="af-note">For activities, a green circle is go, an amber diamond is maybe, a red square is no and an empty circle means no forecast yet. Arty with you shows All day when there's no daycare and he's with you, and Night when he's with you from daycare pickup; a bold bar marks every night he stays. Each day's activity sits under who you're doing it with: Arty, Greg or Maria. Days on your own span all three.</p>
     <div class="af-scroll">
       <table class="af-matrix" data-source="days" data-row-key="date">
         <thead>
-          <tr><th scope="col">Day</th><th scope="col" data-field="crew">With you</th><th scope="col" data-source="weather" data-field="sky">Weather</th><th scope="col" data-field="arty">Arty</th><th scope="col" data-field="greg">Greg</th><th scope="col" data-source="plan" data-field="name">Activity</th></tr>
+          <tr><th scope="col">Day</th><th scope="col" data-field="crew">With you</th><th scope="col" data-source="weather" data-field="sky">Weather</th><th scope="col" data-field="arty">Arty with you</th><th scope="col" data-source="plan" data-field="name">Activity with Arty</th><th scope="col" data-source="plan" data-field="name">Activity with Greg</th><th scope="col" data-source="plan" data-field="name">Activity with Maria</th></tr>
         </thead>
         <tbody class="dash-skeleton" data-draw="matrix"></tbody>
       </table>
@@ -1012,7 +1015,7 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
   dash.draw('matrix', (tb) => {
     const ok = ready(tb, ['days', 'weather', 'plan']);
     if (ok === false) return;
-    if (ok === null) { const tr = mk('tr'); const td = mk('td', null, 'The plan could not be loaded.'); td.colSpan = 6; tr.append(td); tb.append(tr); return; }
+    if (ok === null) { const tr = mk('tr'); const td = mk('td', null, 'The plan could not be loaded.'); td.colSpan = 7; tr.append(td); tb.append(tr); return; }
     const wx = byDate('weather'), plan = byDate('plan');
     dash.data('days').data.filter((d) => d.phase === 'break').forEach((d) => {
       const tr = mk('tr', d.arty === 'you' ? 'af-arty' : '');
@@ -1021,12 +1024,28 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
       const w = wx.get(d.date), p = shown(d, plan.get(d.date));
       const c1 = mk('td', null, w ? `${w.sky}, ${w.temp_c}°C` : 'Not yet');
       if (!w) c1.style.color = 'var(--color-fg-muted)';
-      const c2 = mk('td'); c2.append(light(d.arty === 'you' ? 'go' : 'off', artyWord(d)));
-      const c3 = mk('td'); c3.append(light(d.greg === 'here' ? 'go' : 'off', d.greg === 'here' ? 'Here' : 'Away'));
-      const c4 = mk('td'); c4.append(light(p.status, p.name, SAY[p.status]));
+      const c2 = mk('td'); c2.append(light(d.arty === 'you' ? 'go' : 'off', d.arty === 'you' ? artyWord(d) : 'With Laura'));
+      if (d.arty_when) c2.title = d.arty_when;
       const c0 = mk('td'); c0.append(mk('span', 'af-pill af-crew-' + d.crew, CREW[d.crew]));
-      { const ct = campTag(d.date); if (ct) c4.append(ct); }
-      tr.append(th, c0, c1, c2, c3, c4);
+      const act = () => { const td = mk('td'); td.append(light(p.status, p.name, SAY[p.status])); return td; };
+      const none = (text) => { const td = mk('td', 'af-none', text); return td; };
+      const ct = campTag(d.date);
+      let cells;
+      if (d.crew === 'solo') {
+        const td = mk('td', 'af-solo'); td.colSpan = 3;
+        td.append(mk('span', 'af-solo-k', 'On your own: '), light(p.status, p.name, SAY[p.status]));
+        if (ct) td.append(ct);
+        cells = [td];
+      } else {
+        const withArty = d.crew === 'arty' || d.crew === 'all';
+        const withGreg = d.crew === 'greg' || d.crew === 'all';
+        const a1 = withArty ? act() : none(d.arty === 'you' ? '' : '—');
+        const a2 = withGreg ? act() : none(d.greg === 'here' ? 'Here' : '—');
+        const a3 = d.crew === 'maria' ? act() : none('—');
+        if (ct && !(d.crew === 'maria' && p.name === 'Camping with Maria')) (d.crew === 'maria' ? a3 : a1).append(ct);
+        cells = [a1, a2, a3];
+      }
+      tr.append(th, c0, c1, c2, ...cells);
       tb.append(tr);
     });
   });
