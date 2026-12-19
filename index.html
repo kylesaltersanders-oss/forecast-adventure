@@ -220,12 +220,55 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
 "who": "Luke",
 "group": "coach"
 }
+];window.__FITNESS=[
+ {
+  "id": "fit1",
+  "name": "Bondi to Coogee coastal run",
+  "where": "Bondi to Coogee, about 6 km one way",
+  "note": "Run or fast walk along the cliffs, finish with a swim at Coogee. Go early before it gets busy.",
+  "weather": "dry"
+ },
+ {
+  "id": "fit2",
+  "name": "Ocean pool swim",
+  "where": "Wylie's Baths or Giles Baths, Coogee",
+  "note": "Laps in a rock pool, good on any day the surf is up.",
+  "weather": "any"
+ },
+ {
+  "id": "fit3",
+  "name": "Centennial Park loops",
+  "where": "Centennial Park, Grand Drive (about 3.8 km a lap)",
+  "note": "Ride or run laps. Easy to make it as long or short as you like.",
+  "weather": "dry"
+ },
+ {
+  "id": "fit4",
+  "name": "Soft-sand sprints and a swim",
+  "where": "Maroubra Beach",
+  "note": "Intervals on the sand, then cool off in the water.",
+  "weather": "any"
+ },
+ {
+  "id": "fit5",
+  "name": "Bouldering gym session",
+  "where": "Indoor climbing gym",
+  "note": "Good for a rainy day, and an easy first taste of climbing.",
+  "weather": "any"
+ },
+ {
+  "id": "fit6",
+  "name": "Tennis hit",
+  "where": "Mutch Park, Pagewood or Heffron Park, Maroubra",
+  "note": "An hour on court, book on the day.",
+  "weather": "dry"
+ }
 ];</script><script>
 (function () {
   var LS = 'kaf-store-v1';
   var load = function () { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } };
   var saveLS = function (o) { try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) {} };
-  var store = { days: window.__DAYS, activities: window.__ACTS, climb_guide: window.__GUIDE, climbers: window.__CLIMBERS, tennis: [], courts: window.__COURTS, forecast: window.__SNAPSHOT, targets_fc: window.__SNAPSHOT };
+  var store = { days: window.__DAYS, activities: window.__ACTS, climb_guide: window.__GUIDE, climbers: window.__CLIMBERS, tennis: [], courts: window.__COURTS, fitness: window.__FITNESS, forecast: window.__SNAPSHOT, targets_fc: window.__SNAPSHOT };
   var picksRows = function () { var o = load().picks || {}; return Object.keys(o).map(function (k) { return { id: k, activity: o[k] }; }); };
   var calcs = {}, memo = {}, draws = {}, mounted = new WeakMap(), fns = [];
   var data = function (id) {
@@ -390,6 +433,14 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
   .af-item { display: grid; gap: 0.2rem; align-content: start; border-top: 1px solid var(--color-border-line); padding-top: var(--cds-pad-sm); font-size: var(--cds-font-size-caption); }
   .af-item b { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
   .af-item a { color: inherit; text-underline-offset: 2px; }
+  .af-h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-md) 0 var(--cds-gap-xs); }
+  .af-opt-grid { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .af-book { display: grid; gap: var(--cds-gap-xs); grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); min-height: 3rem; }
+  .af-book .af-courts { align-content: start; }
+  .af-fc { display: grid; gap: 4px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); min-height: 3rem; }
+  .af-fcd { border: 1px solid var(--color-border-line); border-radius: 6px; padding: 0.35rem 0.5rem; display: grid; gap: 0.15rem; font-size: var(--cds-font-size-caption); background: var(--color-panel); }
+  .af-fcd b { font-weight: var(--cds-font-weight-medium); }
+  .af-fcd .af-site { color: var(--color-fg-muted); }
   .af-item .af-m { color: var(--color-fg-muted); }
   .af-weeks { display: grid; gap: var(--cds-gap-sm); min-height: 8rem; }
   .af-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--cds-gap-xs); }
@@ -526,15 +577,25 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
     <div class="af-wkscroll"><div class="af-days dash-skeleton" data-draw="cards" data-source="days plan options weather adventure courts"></div></div>
   </section>
 
+  <header class="af-head af-divider" id="options">
+    <h2 class="af-title">Options</h2>
+    <p class="af-sub">What to do, grouped by who you're with. Greg and Maria can pick, comment and recommend on the shared <a class="af-link" href="https://claude.ai/artifact/QTKvyzT7rZJ9m5pMH4dJvA" target="_blank" rel="noopener">Plans with Kyle board</a>.</p>
+    <p class="af-legend"><a class="af-link" href="#with-arty">With Arty</a><a class="af-link" href="#with-greg">With Greg</a><a class="af-link" href="#with-maria">With Maria</a></p>
+  </header>
+
   <section class="af-panel" id="with-arty">
-    <h2 class="af-h2">Things to do with Arty</h2>
+    <h2 class="af-h2">Options with Arty</h2>
     <p class="af-note">Greg is only here with Arty on Christmas Eve night, so these are for the two of you.</p>
     <div class="af-guide dash-skeleton" data-draw="guide-arty" data-source="activities"></div>
   </section>
 
   <section class="af-panel" id="with-greg">
-    <h2 class="af-h2">Things to do with Greg</h2>
-    <p class="af-note">For 25 to 27 December, while Arty is with Laura. The notes assume Greg is new to kiteboarding, climbing and skydiving.</p>
+    <h2 class="af-h2">Options with Greg</h2>
+    <p class="af-note">For 25 to 27 December, while Arty is with Laura. Greg can mark what he's keen on and add his own ideas on the <a class="af-link" href="https://claude.ai/artifact/QTKvyzT7rZJ9m5pMH4dJvA#greg" target="_blank" rel="noopener">shared board</a>.</p>
+    <h3 class="af-h3">Fitness</h3>
+    <div class="af-guide dash-skeleton" data-draw="fitness" data-source="fitness"></div>
+    <h3 class="af-h3">Adventures to try</h3>
+    <p class="af-note">The notes assume Greg is new to kiteboarding, climbing and skydiving.</p>
     <div class="af-guide dash-skeleton" data-draw="guide-greg" data-source="activities"></div>
   </section>
 
@@ -572,9 +633,35 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
   </section>
 
   <header class="af-head af-divider" id="adventure">
-    <h2 class="af-title">Adventure forecast</h2>
-    <p class="af-sub">Climbing, targets and the rules behind the go, maybe and no lights on the back of each tile, refreshed every morning at 5.50am.</p>
+    <h2 class="af-title" id="with-maria">Options with Maria</h2>
+    <p class="af-sub">Tennis, kiteboarding, skydiving and climbing, lit with the adventure forecast that's refreshed every morning at 5.50am. Maria can mark what she's keen on, comment and recommend on the <a class="af-link" href="https://claude.ai/artifact/QTKvyzT7rZJ9m5pMH4dJvA#maria" target="_blank" rel="noopener">shared board</a>.</p>
   </header>
+
+  <section class="af-panel afx" id="maria-tennis">
+    <h2 class="af-h2">Tennis</h2>
+    <div class="af-opt-grid">
+      <div class="af-item"><b>David Phillips courts, UNSW</b><span class="af-m">Kensington · booked through Arc</span><span>Our usual courts. Bookings below come from your Kyle's Sports calendar.</span></div>
+      <div class="af-item"><b>Mutch Park</b><span class="af-m">Pagewood · 6 courts · $30 an hour</span><span>Open 7 am to 10 pm by pin code.</span><a href="https://www.mutchparksports.com.au/book-a-court/tennis/" target="_blank" rel="noopener">See today's courts and book</a></div>
+      <div class="af-item"><b>Heffron Park</b><span class="af-m">Maroubra · 10 courts · $35 off-peak, $42 peak</span><span>Open 7 am to 10 pm Monday to Thursday, 9 pm Friday and 8 pm weekends.</span><a href="https://heffronparktennis.com.au/book-a-court/" target="_blank" rel="noopener">Book a court</a></div>
+    </div>
+    <h3 class="af-h3">Booked in the next two weeks</h3>
+    <p class="af-legend"><span class="af-key af-cr-a"><i></i>Kyle, Giga, Sunny</span><span class="af-key af-cr-b"><i></i>Maria, Zoe, Chen</span><span class="af-key af-cr-coach"><i></i>Coaching</span></p>
+    <div class="af-book dash-skeleton" data-draw="bookings" data-source="courts"></div>
+    <h3 class="af-h3">Tennis forecast</h3>
+    <div class="af-fc dash-skeleton" data-draw="fc-tennis" data-source="adventure"></div>
+  </section>
+
+  <section class="af-panel afx" id="maria-kite">
+    <h2 class="af-h2">Kiteboarding</h2>
+    <p class="af-note">Botany Bay in the afternoon. The spot follows the wind: Kurnell for north to north-east and westerlies, Kyeemagh or Dolls Point for easterlies, Dolls Point or Ramsgate for southerlies.</p>
+    <div class="af-fc dash-skeleton" data-draw="fc-kite" data-source="adventure"></div>
+  </section>
+
+  <section class="af-panel afx" id="maria-sky">
+    <h2 class="af-h2">Skydiving</h2>
+    <p class="af-note">Moruya on the South Coast. Go needs 10 knots or less, under 35% low cloud and a dry day.</p>
+    <div class="af-fc dash-skeleton" data-draw="fc-sky" data-source="adventure"></div>
+  </section>
 
   <section class="af-panel afx" id="climbing">
     <h2 class="af-h2">Climbing</h2>
@@ -1158,6 +1245,56 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
   };
   dash.draw('guide-arty', guide((a) => a.who.split(',').includes('arty')));
   dash.draw('guide-greg', guide((a) => a.who.split(',').includes('greg')));
+  dash.draw('fitness', (box) => {
+    const ok = ready(box, ['fitness']);
+    if (ok === false) return;
+    if (ok === null) { box.append(mk('p', 'af-note', 'The fitness options could not be loaded.')); return; }
+    const WX = { any: 'Any weather', dry: 'Best on a dry day' };
+    dash.data('fitness').data.forEach((f) => {
+      const it = mk('div', 'af-item');
+      it.append(mk('b', null, f.name), mk('span', 'af-m', [f.where, WX[f.weather]].filter(Boolean).join(' · ')), mk('span', null, f.note));
+      box.append(it);
+    });
+  });
+  dash.draw('bookings', (box) => {
+    const g = dash.data('courts');
+    if (g.status === 'loading') return;
+    box.classList.remove('dash-skeleton'); box.replaceChildren();
+    if (g.status !== 'ok' || !Array.isArray(g.data)) { box.append(mk('p', 'af-note', 'Court bookings could not be loaded.')); return; }
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date());
+    const end = new Date(Date.parse(today + 'T00:00:00Z') + 14 * 864e5).toISOString().slice(0, 10);
+    const dates = [...new Set(g.data.map((r) => String(r.date)).filter((d) => d >= today && d < end))].sort();
+    if (!dates.length) { box.append(mk('p', 'af-note', 'Nothing booked in the next two weeks.')); return; }
+    dates.forEach((d) => {
+      const wrap = mk('div');
+      const dt = new Date(d + 'T00:00:00Z');
+      wrap.append(mk('b', 'af-m', dt.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })));
+      const t = courtTags(d); if (t) wrap.append(t);
+      box.append(wrap);
+    });
+  });
+  const fcDraw = (sport) => (box) => {
+    const ok = ready(box, ['adventure']);
+    if (ok === false) return;
+    if (ok === null) { box.append(mk('p', 'af-note', 'The forecast could not be loaded.')); return; }
+    const rows = dash.data('adventure').data.filter((r) => r.sport === sport);
+    const byDay = new Map();
+    const RANK = { go: 0, maybe: 1, no: 2 };
+    rows.forEach((r) => { const b = byDay.get(r.date); if (!b || RANK[r.status] < RANK[b.status]) byDay.set(r.date, r); });
+    if (!byDay.size) { box.append(mk('p', 'af-note', 'No forecast yet.')); return; }
+    [...byDay.values()].sort((a, b) => a.date.localeCompare(b.date)).forEach((r) => {
+      const c = mk('div', 'af-fcd'); c.title = r.reason;
+      const dt = new Date(r.date + 'T00:00:00Z');
+      c.append(mk('b', null, dt.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })));
+      const lt = light(r.status, SAY[r.status], SAY[r.status]); lt.dataset.source = 'adventure'; lt.dataset.where = 'key=' + encodeURIComponent(r.key).replace(/%20/g, ' '); lt.dataset.field = 'status';
+      c.append(lt, mk('span', 'af-site', r.site));
+      if (r.wind_kn != null) c.append(mk('span', 'af-site', `${Math.round(r.wind_kn)} kn ${r.wind_dir || ''}`.trim()));
+      box.append(c);
+    });
+  };
+  dash.draw('fc-tennis', fcDraw('Tennis'));
+  dash.draw('fc-kite', fcDraw('Kiteboarding'));
+  dash.draw('fc-sky', fcDraw('Skydiving'));
 
   dash.draw('jan', (box) => {
     const ok = ready(box, ['days']);
