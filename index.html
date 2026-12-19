@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Kyle's Adventure Forecast and Arty Calendar</title><style>:root{--color-fg:#26251f;--color-fg-muted:#65625a;--color-bg:#f7f6f3;--color-panel:#fff;--color-border-line:#dedbd3;--color-ok:#1d7a46;--color-warn:#a85f00;--color-bad:#b3261e;--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;--cds-font-size-caption:13px;--cds-font-size-body:15px;--cds-font-size-heading:18px;--cds-font-size-title:26px;--cds-font-weight-medium:600;--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-pad-xs:4px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:16px;--cds-radius:8px;--cds-dur-slow:.3s}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Kyle, Maria and Arty's Adventure Forecast</title><style>:root{--color-fg:#26251f;--color-fg-muted:#65625a;--color-bg:#f7f6f3;--color-panel:#fff;--color-border-line:#dedbd3;--color-ok:#1d7a46;--color-warn:#a85f00;--color-bad:#b3261e;--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;--cds-font-size-caption:13px;--cds-font-size-body:15px;--cds-font-size-heading:18px;--cds-font-size-title:26px;--cds-font-weight-medium:600;--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-pad-xs:4px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:16px;--cds-radius:8px;--cds-dur-slow:.3s}
 @media (prefers-color-scheme:dark){:root{--color-fg:#ece9e1;--color-fg-muted:#a8a498;--color-bg:#1c1b18;--color-panel:#26251f;--color-border-line:#3d3b34;--color-ok:#5cc98a;--color-warn:#e9a94b;--color-bad:#f0776c}}
 [hidden]{display:none!important}
 body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:16px}
@@ -370,8 +370,8 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
   .af-tile > input:checked + .af-inner { transform: rotateY(180deg); }
   #days:has(#af-flip-all:checked) .af-inner { transform: rotateY(180deg); }
   #days:has(#af-flip-all:checked) .af-tile > input:checked + .af-inner { transform: none; }
-  .af-flip { font: inherit; font-size: 0.7rem; color: var(--color-fg-muted); cursor: pointer; border: 1px solid var(--color-border-line); border-radius: 999px; padding: 0 0.4rem; background: var(--color-bg); white-space: nowrap; }
-  .af-flip:hover { color: var(--color-fg); border-color: var(--color-fg); }
+  .af-flip { font: inherit; font-size: 0.7rem; font-weight: var(--cds-font-weight-medium); color: #fff; cursor: pointer; border: 1px solid #c62828; border-radius: 999px; padding: 0 0.45rem; background: #d32f2f; white-space: nowrap; }
+  .af-flip:hover { background: #b71c1c; border-color: #b71c1c; }
   .af-tile > input:focus-visible + .af-inner .af-flip { outline: 2px solid var(--color-fg); outline-offset: 2px; }
   .af-back { background: color-mix(in srgb, var(--color-fg) 4%, var(--color-panel)); }
   .af-back .af-crew { background: color-mix(in srgb, var(--color-fg) 85%, transparent); color: var(--color-bg) !important; }
@@ -567,7 +567,7 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
 
 <div class="af">
   <header class="af-head" id="top">
-    <h1 class="af-title">Kyle's Adventure Forecast and Arty Calendar</h1>
+    <h1 class="af-title">Kyle, Maria and Arty's Adventure Forecast</h1>
     <p class="af-sub">Weather, who's with you and what to do, Friday 18 December to Friday 15 January.</p>
     <p class="af-takeaway">Arty is with you for <b class="af-strong" data-draw="nights" data-source="summary" data-row="0" data-field="arty_nights">—</b> nights and <b class="af-strong" data-draw="full" data-source="summary" data-row="0" data-field="full_days">—</b> full days, and you and Greg have <b class="af-strong" data-draw="free" data-source="summary" data-row="0" data-field="free_days">—</b> days to yourselves.</p>
     <p class="af-note">Live forecast from MET Norway. It currently reaches <span data-draw="reach" data-source="weather">—</span>. Later days show ideas only until they come into range.</p>
@@ -592,7 +592,7 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
     <p class="af-note">One row per week, Monday to Sunday. Each day shows a suggestion; open Options to lock in a different one, and tap it again to clear it. Your picks are saved. Court bookings from your Kyle's Sports calendar sit in their own Courts box on each tile, with the time, court number and whose account booked it. Flip a tile to see that day's adventure forecast: skydiving, kiteboarding, climbing and tennis, lit with the adventure forecast rules.</p>
     <p class="af-legend"><span class="af-key af-cr-a"><i></i>Kyle, Giga, Sunny</span><span class="af-key af-cr-b"><i></i>Maria, Zoe, Chen</span><span class="af-key af-cr-coach"><i></i>Coaching</span></p>
     <p class="af-note af-bad" id="unsaved" role="status" hidden>That pick wasn't saved. Try again.</p>
-    <label class="af-flipall"><input type="checkbox" id="af-flip-all"> Flip all to the adventure forecast</label>
+    <label class="af-flipall"><input type="checkbox" id="af-flip-all"> Maria Flip all to the adventure forecast</label>
     <div class="af-wkscroll"><div class="af-days dash-skeleton" data-draw="cards" data-source="days plan options weather adventure courts"></div></div>
   </section>
 
@@ -1183,7 +1183,7 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
       box2.setAttribute('aria-label', 'Flip ' + d.day + ' to the adventure forecast');
       box2.addEventListener('change', () => { if (box2.checked) flipSet.add(d.date); else flipSet.delete(d.date); });
       const inner = mk('div', 'af-inner');
-      const flipBtn = () => { const l = mk('label', 'af-flip', '↻ Flip'); l.htmlFor = flipId; return l; };
+      const flipBtn = (text) => { const l = mk('label', 'af-flip', text || '↻ Maria Flip'); l.htmlFor = flipId; return l; };
       const c = mk('article', 'af-card' + (d.arty === 'you' ? ' af-arty' : ''));
       const head = mk('div', 'af-card-head');
       head.append(mk('h3', 'af-card-title', d.dow + ' ' + Number(d.date.slice(8))), flipBtn());
@@ -1227,7 +1227,7 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
       const back = mk('article', 'af-card af-back');
       back.setAttribute('aria-label', 'Adventure forecast for ' + d.day);
       back.append(mk('span', 'af-crew', 'Adventure forecast'));
-      const bh = mk('div', 'af-card-head'); bh.append(mk('h3', 'af-card-title', d.dow + ' ' + Number(d.date.slice(8))), flipBtn()); back.append(bh);
+      const bh = mk('div', 'af-card-head'); bh.append(mk('h3', 'af-card-title', d.dow + ' ' + Number(d.date.slice(8))), flipBtn('↻ Back')); back.append(bh);
       const rows = adv.get(d.date) || [];
       if (!rows.length) back.append(mk('p', 'af-why', 'No forecast yet. It fills in about a week out.'));
       else {
