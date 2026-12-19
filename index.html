@@ -340,7 +340,7 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
   .af-sub { margin: 0; color: var(--color-fg-muted); }
   .af-takeaway { margin: 0; font-size: var(--cds-font-size-heading); max-width: 60ch; }
   .af-h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
-  .af-h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0; }
+  .af-h3{ font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0; }
   .af-note { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); max-width: 70ch; }
   .af-bad { color: var(--color-bad); }
   .af-sect { display: grid; gap: var(--cds-gap-sm); }
@@ -433,6 +433,25 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
   .af-item { display: grid; gap: 0.2rem; align-content: start; border-top: 1px solid var(--color-border-line); padding-top: var(--cds-pad-sm); font-size: var(--cds-font-size-caption); }
   .af-item b { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
   .af-item a { color: inherit; text-underline-offset: 2px; }
+  .af-plans > summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+  .af-plans > summary::-webkit-details-marker { display: none; }
+  .af-plans > summary::before { content: '▸'; color: var(--color-fg-muted); } .af-plans[open] > summary::before { content: '▾'; }
+  .af-plans-cols { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+  .af-plan { display: grid; gap: 0.4rem; font-size: var(--cds-font-size-caption); }
+  .af-pl-me { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+  .af-pl-cat { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); margin-top: 0.3rem; }
+  .af-pl-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.1rem 0.5rem; border-top: 1px solid var(--color-border-line); padding-top: 0.3rem; }
+  .af-pl-row b { font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-body); }
+  .af-pl-row .af-m, .af-pl-cm { color: var(--color-fg-muted); }
+  .af-pl-row .af-pl-keen { color: var(--color-fg); }
+  .af-pl-cm { grid-column: 1 / -1; }
+  .af-pl-btn { font: inherit; border: 1px solid var(--color-border-line); border-radius: 999px; background: var(--color-bg); color: var(--color-fg); padding: 0.15rem 0.6rem; cursor: pointer; align-self: start; }
+  .af-pl-btn[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); }
+  .af-pl-form { display: grid; gap: 0.3rem; border-top: 1px solid var(--color-border-line); padding-top: 0.4rem; }
+  .af-pl-form input, .af-pl-form select, .af-pl-me select { font: inherit; font-size: 16px; padding: 0.3rem 0.4rem; border: 1px solid var(--color-border-line); border-radius: 6px; background: var(--color-bg); color: var(--color-fg); width: 100%; box-sizing: border-box; }
+  .af-pl-me select { width: auto; }
+  .af-pl-form .af-pl-btn { justify-self: start; padding-inline: 1.2rem; }
+  .af-pl-msg { color: var(--color-bad); min-height: 1em; margin: 0; }
   .af-h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-md) 0 var(--cds-gap-xs); }
   .af-opt-grid { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
   .af-book { display: grid; gap: var(--cds-gap-xs); grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); min-height: 3rem; }
@@ -579,9 +598,11 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
 
   <header class="af-head af-divider" id="options">
     <h2 class="af-title">Options</h2>
-    <p class="af-sub">What to do, grouped by who you're with. Greg and Maria can pick, comment and recommend on the shared <a class="af-link" href="https://claude.ai/artifact/QTKvyzT7rZJ9m5pMH4dJvA" target="_blank" rel="noopener">Plans with Kyle board</a>.</p>
+    <p class="af-sub">What to do, grouped by who you're with.</p>
     <p class="af-legend"><a class="af-link" href="#with-arty">With Arty</a><a class="af-link" href="#with-greg">With Greg</a><a class="af-link" href="#with-maria">With Maria</a></p>
   </header>
+
+  
 
   <section class="af-panel" id="with-arty">
     <h2 class="af-h2">Options with Arty</h2>
@@ -591,7 +612,7 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
 
   <section class="af-panel" id="with-greg">
     <h2 class="af-h2">Options with Greg</h2>
-    <p class="af-note">For 25 to 27 December, while Arty is with Laura. Greg can mark what he's keen on and add his own ideas on the <a class="af-link" href="https://claude.ai/artifact/QTKvyzT7rZJ9m5pMH4dJvA#greg" target="_blank" rel="noopener">shared board</a>.</p>
+    <p class="af-note">For 25 to 27 December, while Arty is with Laura. Greg can mark what he's keen on and add his own ideas in .</p>
     <h3 class="af-h3">Fitness</h3>
     <div class="af-guide dash-skeleton" data-draw="fitness" data-source="fitness"></div>
     <h3 class="af-h3">Adventures to try</h3>
@@ -634,7 +655,7 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
 
   <header class="af-head af-divider" id="adventure">
     <h2 class="af-title" id="with-maria">Options with Maria</h2>
-    <p class="af-sub">Tennis, kiteboarding, skydiving and climbing, lit with the adventure forecast that's refreshed every morning at 5.50am. Maria can mark what she's keen on, comment and recommend on the <a class="af-link" href="https://claude.ai/artifact/QTKvyzT7rZJ9m5pMH4dJvA#maria" target="_blank" rel="noopener">shared board</a>.</p>
+    <p class="af-sub">Tennis, kiteboarding, skydiving and climbing, lit with the adventure forecast that's refreshed every morning at 5.50am. Maria can mark what she's keen on, comment and recommend in .</p>
   </header>
 
   <section class="af-panel afx" id="maria-tennis">
@@ -1292,6 +1313,92 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
       box.append(c);
     });
   };
+
+  const PLAN_CATS = { greg: ['Fitness', 'Other'], maria: ['Climbing', 'Tennis', 'Kiteboarding', 'Skydiving', 'Other'] };
+  const WHO_KEY = 'kaf-plans-who';
+  const whoGet = () => { try { return localStorage.getItem(WHO_KEY) || ''; } catch (e) { return ''; } };
+  const whoSet = (v) => { try { localStorage.setItem(WHO_KEY, v); } catch (e) {} };
+  const planWrite = async (fn, msg) => {
+    try { const db = await claude.use('db'); if (!db) throw new Error('no db'); await fn(db); msg.textContent = ''; return true; }
+    catch (e) { msg.textContent = "That wasn't saved. Only people Kyle has invited to this page as Editors can save here."; return false; }
+  };
+  dash.draw('plans-count', (el) => {
+    const k = dash.data('plan_keen'), c = dash.data('plan_comments');
+    if (k.status !== 'ok' || c.status !== 'ok') { el.textContent = '—'; return; }
+    el.textContent = `${k.data.length} keen, ${c.data.length} comments`;
+  });
+  const planDraw = (sec) => ({
+    mount(el) {
+      const me = mk('label', 'af-pl-me'); me.append('You are ');
+      const who = mk('select', 'af-pl-who'); ['', 'Kyle', 'Greg', 'Maria'].forEach((n) => who.append(new Option(n || 'Choose…', n)));
+      who.value = whoGet(); who.setAttribute('aria-label', 'Who you are');
+      who.addEventListener('change', () => { whoSet(who.value); dash.draw('plans-greg'); dash.draw('plans-maria'); });
+      me.append(who);
+      const list = mk('div', 'af-plan');
+      const form = mk('form', 'af-pl-form');
+      const about = mk('select'); about.setAttribute('aria-label', 'What it is about');
+      const text = mk('input'); text.maxLength = 300; text.placeholder = 'Comment, or name your idea'; text.setAttribute('aria-label', 'Comment or idea');
+      const go = mk('button', 'af-pl-btn', 'Post'); go.type = 'submit';
+      const msg = mk('p', 'af-pl-msg'); msg.setAttribute('role', 'status');
+      form.append(about, text, go, msg);
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const t = text.value.trim(), by = whoGet();
+        if (!by) { msg.textContent = 'Choose who you are first.'; return; }
+        if (!t) return;
+        const at = new Date().toISOString();
+        const ok = about.value.startsWith('new:')
+          ? await planWrite((db) => db.collection('data/plans/ideas').add({ section: sec, cat: about.value.slice(4), title: t, by, at, order: 50 }), msg)
+          : await planWrite((db) => db.collection('data/plans/comments').add({ idea: about.value, text: t, by, at }), msg);
+        if (ok) text.value = '';
+      });
+      el.append(me, list, form);
+      return { who, list, about, msg };
+    },
+    update(el, m) {
+      const g = ['plan_ideas', 'plan_keen', 'plan_comments'].map((id) => dash.data(id));
+      m.list.replaceChildren();
+      if (g.some((x) => x.status === 'loading')) { m.list.append(mk('p', 'af-note', 'Loading…')); return; }
+      if (g.some((x) => x.status !== 'ok')) { m.list.append(mk('p', 'af-note', 'The picks could not be loaded.')); return; }
+      const [ideas, keen, cms] = g.map((x) => x.data);
+      const me = whoGet(); m.who.value = me;
+      const keep = m.about.value;
+      m.about.replaceChildren();
+      const mine = ideas.filter((i) => i.section === sec);
+      PLAN_CATS[sec].forEach((cat) => {
+        const items = mine.filter((i) => (i.cat || 'Other') === cat).sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || String(a.title).localeCompare(String(b.title)));
+        if (!items.length) return;
+        m.list.append(mk('div', 'af-pl-cat', cat));
+        items.forEach((i) => {
+          m.about.append(new Option('Comment on: ' + i.title, i.id));
+          const row = mk('div', 'af-pl-row');
+          const left = mk('div');
+          left.append(mk('b', null, i.title));
+          const meta = [i.where, i.by ? 'idea from ' + i.by : ''].filter(Boolean).join(' · ');
+          if (meta) { left.append(' '); left.append(mk('span', 'af-m', meta)); }
+          const ks = [...new Set(keen.filter((k) => k.idea === i.id).map((k) => k.by))];
+          if (ks.length) { left.append(mk('br')); left.append(mk('span', 'af-pl-keen', 'Keen: ' + ks.join(', '))); }
+          const on = !!me && ks.includes(me);
+          const b = mk('button', 'af-pl-btn', on ? 'Keen ✓' : 'Keen'); b.type = 'button'; b.setAttribute('aria-pressed', String(on));
+          b.setAttribute('aria-label', (on ? 'Not keen on ' : 'Keen on ') + i.title);
+          b.addEventListener('click', () => {
+            if (!me) { m.msg.textContent = 'Choose who you are first.'; return; }
+            const path = `data/plans/keen/${i.id}~${me}`;
+            planWrite((db) => (on ? db.doc(path).delete() : db.doc(path).set({ idea: i.id, by: me, at: new Date().toISOString() })), m.msg);
+          });
+          row.append(left, b);
+          cms.filter((c) => c.idea === i.id).sort((a, b2) => String(a.at).localeCompare(String(b2.at))).forEach((c) => {
+            const p = mk('div', 'af-pl-cm'); p.append(mk('b', null, (c.by || 'Someone') + ': '), c.text); row.append(p);
+          });
+          m.list.append(row);
+        });
+      });
+      PLAN_CATS[sec].forEach((cat) => m.about.append(new Option('New idea: ' + cat, 'new:' + cat)));
+      if ([...m.about.options].some((o) => o.value === keep)) m.about.value = keep;
+    },
+  });
+  dash.draw('plans-greg', planDraw('greg'));
+  dash.draw('plans-maria', planDraw('maria'));
   dash.draw('fc-tennis', fcDraw('Tennis'));
   dash.draw('fc-kite', fcDraw('Kiteboarding'));
   dash.draw('fc-sky', fcDraw('Skydiving'));
