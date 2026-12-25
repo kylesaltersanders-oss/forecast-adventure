@@ -1108,7 +1108,8 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
     if (ok === false) return;
     if (ok === null) { const tr = mk('tr'); const td = mk('td', null, 'The plan could not be loaded.'); td.colSpan = 7; tr.append(td); tb.append(tr); return; }
     const wx = byDate('weather'), plan = byDate('plan');
-    dash.data('days').data.filter((d) => d.phase === 'break').forEach((d) => {
+    const todaySyd = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date());
+    dash.data('days').data.filter((d) => d.phase === 'break' && d.date >= todaySyd).forEach((d) => {
       const tr = mk('tr', d.arty === 'you' ? 'af-arty' : '');
       tr.dataset.key = d.date;
       const th = mk('th', 'af-day', d.day); th.scope = 'row';
