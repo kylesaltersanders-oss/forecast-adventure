@@ -391,7 +391,7 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
   .af-key i { width: 0.8em; height: 0.8em; border-radius: 2px; display: inline-block; background: var(--grp); }
   .af-key.af-cr-a { --grp: var(--color-ok); } .af-key.af-cr-b { --grp: #8b5cf6; } .af-key.af-cr-coach { --grp: var(--color-warn); }
   .af-wkscroll { overflow-x: auto; min-width: 0; }
-  .af-days { display: grid; gap: var(--cds-gap-xs); min-height: 10rem; min-width: 52rem; }
+  .af-days { display: grid; gap: var(--cds-gap-xs); min-height: 10rem; }
   .af-dow, .af-wk { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--cds-gap-xs); }
   .af-dow span { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); padding-inline: var(--cds-pad-xs); }
   .af-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); display: grid; gap: 0.25rem; align-content: start; min-width: 0; font-size: var(--cds-font-size-caption); line-height: 1.3; }
@@ -562,6 +562,86 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
   .afx .af-sport { display: inline; border: 0; padding: 0; }
   .afx .af-detail .af-card-title { margin: 0; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); }
   .af-booked-tag { font-size: 0.7rem; font-weight: var(--cds-font-weight-medium); }
+  .af-today .af-card { border: 2px solid #d32f2f; }
+  .af-now { font-size: 0.7rem; font-weight: var(--cds-font-weight-medium); color: #fff; background: #d32f2f; border-radius: 4px; padding: 0.05rem 0.35rem; margin-right: 0.35rem; }
+  .af-tip, .af-more { display: none; }
+  .af-more, .af-past > summary { font: inherit; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); min-height: 2.75rem; padding: 0.5rem 1rem; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); cursor: pointer; }
+  .af-past > summary { list-style: none; display: flex; align-items: center; gap: 0.5rem; }
+  .af-past > summary::-webkit-details-marker { display: none; }
+  .af-past > summary::before { content: '▸'; color: var(--color-fg-muted); } .af-past[open] > summary::before { content: '▾'; }
+  .af-past[open] > summary { margin-bottom: var(--cds-gap-xs); }
+  .af-more:focus-visible, .af-past > summary:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+  /* Tablet, phone on its side, or beside a chat: fewer columns instead of sideways scrolling */
+  @media (max-width: 60rem) {
+    .af-dow, .af-card.af-blank { display: none; }
+    .af-wk { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: var(--cds-gap-sm); }
+    #top { order: -2; } #days { order: -1; }
+    #days > .af-note:not(.af-bad), #days > .af-legend { order: 1; }
+    .af-flip, .af-flipall { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 0.875rem; }
+    .af-opts > summary, .af-plans > summary { display: flex; align-items: center; min-height: 2.75rem; }
+    .af-tile .af-chip, .af-pl-btn, .af-pl-form input, .af-pl-form select, .af-pl-me select, .afx .af-target-input, .afx .af-target-add, .afx .af-remove { min-height: 2.75rem; }
+    .afx .af-target-input { font-size: 16px; }
+  }
+  /* Phone */
+  @media (max-width: 40rem) {
+    .af { --cds-font-size-caption: 0.9375rem; --cds-font-size-body: 1.0625rem; font-size: 1.0625rem; line-height: 1.4; -webkit-text-size-adjust: 100%; }
+    .af-takeaway { font-size: var(--cds-font-size-body); }
+    .af-panel { padding: var(--cds-pad-md); }
+    .af-wk { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+    .af-days:not(.af-showall) .af-later { display: none; }
+    .af-days:not(.af-showall) > .af-more { display: block; width: 100%; }
+    .af-days { gap: 0.75rem; }
+    .af-card { padding: 0.5rem 0.875rem 0.75rem; gap: 0.5rem; line-height: 1.4; }
+    .af-card .af-crew { margin: -0.5rem -0.875rem 0; padding: 0.5rem 0.875rem; font-size: 0.9375rem; }
+    .af-card.af-arty .af-crew { margin-top: calc(-0.5rem - 1px); }
+    .af-card-head { align-items: center; flex-wrap: nowrap; }
+    .af-tile .af-card-title { font-size: 1.25rem; }
+    .af-now { font-size: 0.875rem; }
+    .af-tile .af-best { font-size: 1.125rem; }
+    .af-tile .af-best .af-dot { width: 0.8rem; height: 0.8rem; margin-top: 0.4rem; }
+    .af-tip { display: block; color: var(--color-fg-muted); }
+    .af-flip { font-size: 0.9375rem; min-height: 2.75rem; padding: 0 1rem; display: inline-flex; align-items: center; flex: none; }
+    .af-flipall { font-size: 0.9375rem; min-height: 2.75rem; padding: 0 1rem; }
+    /* Swap the two sides instead of turning, so a tile is only as tall as the side showing */
+    #days .af-tile .af-inner, .af-inner > .af-back { transform: none; transition: none; }
+    .af-inner > .af-back, .af-tile > input:checked + .af-inner > .af-front, #days:has(#af-flip-all:checked) .af-front { display: none; }
+    .af-tile > input:checked + .af-inner > .af-back, #days:has(#af-flip-all:checked) .af-back { display: grid; }
+    #days:has(#af-flip-all:checked) .af-tile > input:checked + .af-inner > .af-front { display: grid; }
+    #days:has(#af-flip-all:checked) .af-tile > input:checked + .af-inner > .af-back { display: none; }
+    .af-row { padding-block: 0.4rem; }
+    .af-full, .af-camp, .af-booked-tag { font-size: 0.875rem; padding: 0.1rem 0.5rem; }
+    .af-courts { padding: 0.4rem 0.5rem 0.5rem; gap: 4px; }
+    .af-courts-h { font-size: 0.8125rem; }
+    .af-cr { font-size: 0.9375rem; grid-template-columns: 5em 2.5em minmax(0, 1fr); padding: 0.2rem 0.5rem; }
+    .af-sport { padding-block: 0.4rem; }
+    .af-sport .af-site, .af-back a { font-size: 0.9375rem; }
+    .af-back a, .af-item a, #options .af-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+    .af-opts { padding-top: 0; }
+    .af-opts > summary { display: flex; align-items: center; min-height: 2.75rem; color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+    .af-opts > summary::before { content: '▸'; margin-right: 0.5rem; } .af-opts[open] > summary::before { content: '▾'; }
+    .af-tile .af-chips { gap: 0.5rem; }
+    .af-tile .af-chip { font-size: 0.9375rem; min-height: 2.75rem; padding: 0.4rem 0.9rem; }
+    .af-tile .af-chip .af-dot { width: 0.65rem; height: 0.65rem; }
+    .af-pill { font-size: 0.8125rem; }
+    .af-plans > summary { min-height: 2.75rem; align-items: center; }
+    .af-pl-btn, .af-pl-form input, .af-pl-form select, .af-pl-me select { min-height: 2.75rem; }
+    .af-pl-btn { padding-inline: 1rem; }
+    .afx .af-target-input { font-size: 16px; min-height: 2.75rem; }
+    .afx .af-target-add, .afx .af-remove { min-height: 2.75rem; padding-inline: var(--cds-pad-md); }
+    .af-fc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .af-book { grid-template-columns: minmax(0, 1fr); }
+    /* The at-a-glance table becomes one short block a day */
+    .af-matrix, .af-matrix tbody { display: block; font-size: var(--cds-font-size-caption); }
+    .af-matrix thead { display: none; }
+    .af-matrix tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 0.75rem; align-items: center; padding-block: 0.6rem; border-bottom: 1px solid var(--color-border-line); }
+    .af-matrix tr.af-arty { box-shadow: inset 3px 0 0 var(--color-fg); padding-left: 0.75rem; }
+    .af-matrix tr.af-arty th.af-day { box-shadow: none; }
+    .af-matrix th, .af-matrix td, .af-matrix td:nth-child(3), .af-matrix td:nth-child(6) { border: 0; padding: 0; white-space: normal; }
+    .af-matrix .af-day { font-size: var(--cds-font-size-body); }
+    .af-matrix td:nth-child(4) { text-align: right; }
+    .af-matrix td:nth-child(n+5) { grid-column: 1 / -1; }
+    .af-matrix td.af-none:not(:has(.af-camp)) { display: none; }
+  }
   .af-divider { margin: var(--cds-gap-lg) 0 0; padding-top: var(--cds-pad-lg); border-top: 2px solid var(--color-fg); }
 </style>
 
@@ -589,7 +669,7 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
 
   <section class="af-sect" id="days">
     <h2 class="af-h2">Day by day</h2>
-    <p class="af-note">One row per week, Monday to Sunday. Each day shows a suggestion; open Options to lock in a different one, and tap it again to clear it. Your picks are saved. Court bookings from your Kyle's Sports calendar sit in their own Courts box on each tile, with the time, court number and whose account booked it. Flip a tile to see that day's adventure forecast: skydiving, kiteboarding, climbing and tennis, lit with the adventure forecast rules.</p>
+    <p class="af-note">Today is always the first tile, with the next days after it. Days that have passed are under Earlier days at the end. Each day shows a suggestion; open Options to lock in a different one, and tap it again to clear it. Your picks are saved. Court bookings from your Kyle's Sports calendar sit in their own Courts box on each tile, with the time, court number and whose account booked it. Flip a tile to see that day's adventure forecast: skydiving, kiteboarding, climbing and tennis, lit with the adventure forecast rules.</p>
     <p class="af-legend"><span class="af-key af-cr-a"><i></i>Kyle, Giga, Sunny</span><span class="af-key af-cr-b"><i></i>Maria, Zoe, Chen</span><span class="af-key af-cr-coach"><i></i>Coaching</span></p>
     <p class="af-note af-bad" id="unsaved" role="status" hidden>That pick wasn't saved. Try again.</p>
     <label class="af-flipall"><input type="checkbox" id="af-flip-all"> Maria Flip all to the adventure forecast</label>
@@ -1142,6 +1222,14 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
     });
   });
 
+  const sydToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date());
+  let showAll = false, pastOpen = false, drawnFor = sydToday();
+  // A page left open overnight moves on to the new day when it's looked at again.
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || drawnFor === sydToday()) return;
+    drawnFor = sydToday();
+    ['cards', 'matrix', 'bookings', 'climbing', 'targets'].forEach((n) => dash.draw(n));
+  });
   const openSet = new Set();
   const flipSet = new Set();
   dash.draw('cards', (box) => {
@@ -1153,24 +1241,24 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
     const adv = new Map(); dash.data('adventure').data.forEach((r) => { if (!adv.has(r.date)) adv.set(r.date, []); adv.get(r.date).push(r); });
     const RANKA = { go: 0, maybe: 1, no: 2 };
     const brk = dash.data('days').data.filter((d) => d.phase === 'break');
-    const dow = mk('div', 'af-dow'); ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach((n) => dow.append(mk('span', null, n)));
-    box.append(dow);
-    let wk = null;
+    const now = sydToday();
+    const ahead = brk.filter((d) => d.date >= now), past = brk.filter((d) => d.date < now);
+    const weekday = (d) => (new Date(d.date + 'T00:00:00Z').getUTCDay() + 6) % 7;
+    const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     const blank = () => { const e = mk('div', 'af-card af-blank'); e.setAttribute('aria-hidden', 'true'); return e; };
-    brk.forEach((d, i) => {
-      const wd = (new Date(d.date + 'T00:00:00Z').getUTCDay() + 6) % 7;
-      if (!wk || wd === 0) { wk = mk('div', 'af-wk'); box.append(wk); if (i === 0) for (let k = 0; k < wd; k++) wk.append(blank()); }
+    const makeTile = (d, i) => {
       const p = shown(d, plan.get(d.date)), w = wx.get(d.date), where = 'date=' + d.date;
-      const tile = mk('div', 'af-tile');
+      const tile = mk('div', 'af-tile' + (d.date === now ? ' af-today' : d.date > now && i >= 7 ? ' af-later' : ''));
       const flipId = 'af-flip-' + d.date;
       const box2 = mk('input'); box2.type = 'checkbox'; box2.id = flipId; box2.checked = flipSet.has(d.date);
       box2.setAttribute('aria-label', 'Flip ' + d.day + ' to the adventure forecast');
       box2.addEventListener('change', () => { if (box2.checked) flipSet.add(d.date); else flipSet.delete(d.date); });
       const inner = mk('div', 'af-inner');
       const flipBtn = (text) => { const l = mk('label', 'af-flip', text || '↻ Maria Flip'); l.htmlFor = flipId; return l; };
-      const c = mk('article', 'af-card' + (d.arty === 'you' ? ' af-arty' : ''));
+      const c = mk('article', 'af-card af-front' + (d.arty === 'you' ? ' af-arty' : ''));
       const head = mk('div', 'af-card-head');
-      head.append(mk('h3', 'af-card-title', d.dow + ' ' + Number(d.date.slice(8))), flipBtn());
+      const title = () => { const h = mk('h3', 'af-card-title'); if (d.date === now) h.append(mk('span', 'af-now', 'Today')); h.append(d.dow + ' ' + Number(d.date.slice(8))); return h; };
+      head.append(title(), flipBtn());
       c.append(mk('span', 'af-crew af-crew-' + d.crew, CREW[d.crew]), head);
       { const ct = campTag(d.date); if (ct) c.append(ct); }
       { const cb = courtTags(d.date); if (cb) c.append(cb); }
@@ -1178,6 +1266,7 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
       const best = mk('p', 'af-best'); best.append(light(p.status, p.name, SAY[p.status]));
       best.title = [p.chosen === 'yes' ? 'Your pick' : 'Suggestion', p.where, p.reason].filter(Boolean).join('. ');
       c.append(best);
+      { const tip = [p.where, p.reason].filter(Boolean).join('. '); if (tip) c.append(mk('p', 'af-why af-tip', tip)); }
       const ul = mk('ul', 'af-list');
       const row = (k, node) => { const li = mk('li', 'af-row'); li.append(mk('span', 'af-k', k)); const v = mk('span'); v.append(...[].concat(node)); li.append(v); ul.append(li); };
       if (w) {
@@ -1211,7 +1300,7 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
       const back = mk('article', 'af-card af-back');
       back.setAttribute('aria-label', 'Adventure forecast for ' + d.day);
       back.append(mk('span', 'af-crew', 'Adventure forecast'));
-      const bh = mk('div', 'af-card-head'); bh.append(mk('h3', 'af-card-title', d.dow + ' ' + Number(d.date.slice(8))), flipBtn('↻ Back')); back.append(bh);
+      const bh = mk('div', 'af-card-head'); bh.append(title(), flipBtn('↻ Back')); back.append(bh);
       const rows = adv.get(d.date) || [];
       if (!rows.length) back.append(mk('p', 'af-why', 'No forecast yet. It fills in about a week out.'));
       else {
@@ -1232,9 +1321,37 @@ body{margin:0;background:var(--color-bg);font-size:15px;line-height:1.4;padding:
       const link = mk('a', null, 'Climbing details below'); link.href = '#climbing'; back.append(link);
       inner.append(c, back);
       tile.append(box2, inner);
-      wk.append(tile);
-    });
-    if (wk) while (wk.children.length < 7) wk.append(blank());
+      return tile;
+    };
+    // Rows of seven, padded so the weekday columns line up on a wide screen.
+    const grid = (days, lead) => {
+      const g = mk('div', 'af-wk');
+      for (let k = 0; k < lead; k++) g.append(blank());
+      days.forEach((d, i) => g.append(makeTile(d, i)));
+      while (g.children.length % 7) g.append(blank());
+      return g;
+    };
+    if (ahead.length) {
+      const dow = mk('div', 'af-dow'), first = weekday(ahead[0]);
+      DOW.forEach((_, k) => dow.append(mk('span', null, DOW[(first + k) % 7])));
+      box.append(dow, grid(ahead, 0));
+      box.classList.toggle('af-showall', showAll);
+      if (ahead.length > 7) {
+        const more = mk('button', 'af-more', `Show ${ahead.length - 7} more days`); more.type = 'button';
+        more.addEventListener('click', () => {
+          showAll = true; box.classList.add('af-showall');
+          const next = box.querySelector('.af-later input'); if (next) next.focus({ preventScroll: true });
+        });
+        box.append(more);
+      }
+    } else box.append(mk('p', 'af-note', 'Every day in this plan has passed.'));
+    if (past.length) {
+      const det = mk('details', 'af-past');
+      det.append(mk('summary', null, `Earlier days (${past.length})`), grid(past, weekday(past[0])));
+      det.open = pastOpen;
+      det.addEventListener('toggle', () => { pastOpen = det.open; });
+      box.append(det);
+    }
   });
 
   const guide = (test) => (box) => {
